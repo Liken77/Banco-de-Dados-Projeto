@@ -1,5 +1,20 @@
 # Sistema de Biblioteca — Banco de Dados MySQL
 
+[![MySQL Validation](https://github.com/Liken77/Banco-de-Dados-Projeto/actions/workflows/mysql-validation.yml/badge.svg)](https://github.com/Liken77/Banco-de-Dados-Projeto/actions/workflows/mysql-validation.yml)
+
+> **Portfólio | SQL · MySQL · Modelagem relacional**
+
+## Tour técnico rápido
+
+| Para avaliar | Onde começar |
+|---|---|
+| Entidades, chaves e constraints | [schema.sql](database/schema.sql) |
+| Dados de demonstração | [seed.sql](database/seed.sql) |
+| Consultas de negócio | [queries.sql](database/queries.sql) |
+| Evolução acadêmica | [Entrega original](legacy/original-submission.sql) |
+
+**Escopo:** 11 consultas demonstrativas, incluindo disponibilidade de acervo, empréstimos atrasados e totais de multas.
+
 Projeto acadêmico desenvolvido na disciplina de **Banco de Dados I** do curso de **Análise e Desenvolvimento de Sistemas no IFRS Erechim**.
 
 O repositório apresenta a evolução de um primeiro modelo relacional para uma versão revisada de um sistema de biblioteca, contemplando catálogo, autores, assuntos, usuários, endereços, exemplares físicos e empréstimos.
@@ -71,8 +86,7 @@ Na primeira execução, o MySQL aplica automaticamente `schema.sql` e `seed.sql`
 Para executar as consultas:
 
 ```bash
-docker compose exec -T database \
-  mysql -uroot -p"${MYSQL_ROOT_PASSWORD:-root}" \
+docker compose exec -T database sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD"' \
   < database/queries.sql
 ```
 
@@ -96,6 +110,11 @@ mysql -u root -p < database/queries.sql
 ## Validação automática
 
 O workflow `MySQL Validation` sobe uma instância limpa do MySQL 8.4 e executa os três scripts em cada pull request. Erros de sintaxe, constraints inválidas ou consultas quebradas impedem a validação.
+
+## Limitações e próximos passos
+
+O repositório demonstra a camada de dados, não uma aplicação completa de biblioteca. O CI executa os scripts em um banco limpo, mas não compara automaticamente todos os resultados esperados. Uma evolução útil seria adicionar testes explícitos de constraints, transações concorrentes e regras de empréstimo.
+
 
 ## Autor
 
