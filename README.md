@@ -1,5 +1,7 @@
 # Sistema de Biblioteca — Banco de Dados MySQL
 
+![Biblioteca: Modelagem relacional de acervo e empréstimos; diagrama ilustrativo do fluxo](docs/cover.svg)
+
 [![MySQL Validation](https://github.com/Liken77/Banco-de-Dados-Projeto/actions/workflows/mysql-validation.yml/badge.svg)](https://github.com/Liken77/Banco-de-Dados-Projeto/actions/workflows/mysql-validation.yml)
 
 > **Portfólio | SQL · MySQL · Modelagem relacional**
