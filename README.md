@@ -76,6 +76,8 @@ O arquivo em `legacy/` é a entrega original da disciplina. Ele foi mantido para
 
 ## Executando com Docker
 
+> Ambiente de demonstração local: o MySQL é publicado apenas em `127.0.0.1`. As configurações de exemplo não são credenciais para produção.
+
 ```bash
 git clone https://github.com/Liken77/Banco-de-Dados-Projeto.git
 cd Banco-de-Dados-Projeto
